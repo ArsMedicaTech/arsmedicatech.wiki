@@ -10,6 +10,7 @@ With our own model we can do all kinds of other stuff.
 
 ## Encounter
 
+```
 ('uuid', 'uuid', string)
 ('note_id', 'note_id', integer)
 ('demographic_no', 'demographic_no', integer)
@@ -18,13 +19,16 @@ With our own model we can do all kinds of other stuff.
 ('provider_no', 'provider_no', integer)
 ('note', 'note', string)
 ('history', 'history', string)
+```
 
 In ours only:
+```
 ('id', RecordID)
 ('updatedAt', datetime)
 ('patient_id', RecordID)
 ('soap_notes', json)
 ('metadata', json)
+```
 
 Note that we technically don't need a `createdAt`, although we theoretically could add one but it would probably make more sense to represent when the entry was first pulled into our system.
 
@@ -32,6 +36,7 @@ Note that we technically don't need a `createdAt`, although we theoretically cou
 
 ## Patient
 
+```
 (`demographic_no`, `demographic_no`, integer)
 (`first_name`, `first_name`, string)
 (`last_name`, `last_name`, string)
@@ -47,5 +52,6 @@ Note that we technically don't need a `createdAt`, although we theoretically cou
 (`official_language`, `official_language`, string)
 (`sex`, `sex`, char)
 (`hc_type`, `hc_type`, string)
+```
 
 In ours: Actually not much different. Most of our metadata for a patient as a user is in the User collection.
