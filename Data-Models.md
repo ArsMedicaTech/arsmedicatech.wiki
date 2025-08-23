@@ -55,3 +55,39 @@ Note that we technically don't need a `createdAt`, although we theoretically cou
 ```
 
 In ours: Actually not much different. Most of our metadata for a patient as a user is in the User collection.
+
+## Appointment
+
+```
+(`appointment_no`, `appointment_no`, integer)
+(`provider_no`, `provider_no`, integer)
+(`appointment_date`, `appointment_date`, date) # YYYY-MM-DD
+(`start_time`, `start_time`, time) # HH:MM:SS
+(`end_time`, `end_time`, time) # HH:MM:SS
+(`name`, `name`, string)
+(`demographic_no`, `demographic_no`, integer)
+(`reason_code`, `reason_code`, integer)
+```
+
+Our model will just match theirs exactly for now, but perhaps with a `created_at` and maybe `updated_at`, since we will allow them to be created on our end - which, yes, makes this model slightly different from the rest.
+
+## Clinic
+
+```
+(`clinic_no`, `clinic_no`, integer)
+(`clinic_name`, string)
+(`clinic_address`, string)
+(`clinic_city`, string)
+(`clinic_postal`, string)
+(`clinic_phone`, string)
+(`clinic_fax`, string)
+(`clinic_location_code`, integer)
+(`clinic_status`, char)
+(`clinic_province`, string)
+```
+
+In ours, they have the `location` in geojson format in addition.
+
+We will also include a field for `specialty` which will be a string for now.
+
+
